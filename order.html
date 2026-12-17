@@ -181,6 +181,7 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-seri
 .receive-name{font-size:14px;font-weight:500;color:var(--text);}
 .receive-meta{font-size:12px;color:var(--text-muted);margin-top:2px;}
 </style>
+<style id="prevent-until-login">body > :not(#private-signin){display:none!important}</style>
 </head>
 <body>
 
@@ -385,6 +386,8 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+import {signInBeforeReading} from './ledger-login.js';
+await signInBeforeReading(app);
 const db = getFirestore(app);
 
 // ── CACHE ──
